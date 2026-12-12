@@ -1,0 +1,2951 @@
+<!DOCTYPE html>
+<html lang="ko"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>environment.quiz — 지구 온난화 쉬운 100문제</title>
+  <style>
+    /* =========================================================================
+       1. 디자인 토큰 & 테마 변수 (완전 오프라인 독립 실행 CSS)
+       ========================================================================= */
+    :root {
+      --bg-page: #f2f8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-elevated: #ecfdf5;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border-light: #d1fae5;
+      --border-card: #e2e8f0;
+      --brand-primary: #047857;
+      --brand-secondary: #0d9488;
+      --brand-accent: #0284c7;
+      --brand-gradient: linear-gradient(135deg, #047857 0%, #0d9488 55%, #0284c7 100%);
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-text: #065f46;
+      --wrong-bg: #fff1f2;
+      --wrong-border: #f43f5e;
+      --wrong-text: #9f1239;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(6, 78, 59, 0.08);
+      --ring-focus: rgba(13, 148, 136, 0.28);
+    }
+
+    html.dark {
+      --bg-page: #06110e;
+      --bg-surface: #0f1f1b;
+      --bg-subtle: #152924;
+      --bg-elevated: #122c25;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border-light: #1e3f36;
+      --border-card: #22443b;
+      --brand-primary: #34d399;
+      --brand-secondary: #2dd4bf;
+      --brand-accent: #38bdf8;
+      --brand-gradient: linear-gradient(135deg, #059669 0%, #0d9488 55%, #0284c7 100%);
+      --correct-bg: rgba(16, 185, 129, 0.14);
+      --correct-border: #34d399;
+      --correct-text: #a7f3d0;
+      --wrong-bg: rgba(244, 63, 94, 0.14);
+      --wrong-border: #fb7185;
+      --wrong-text: #fecdd3;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: #fbbf24;
+      --warn-text: #fde68a;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --ring-focus: rgba(52, 211, 153, 0.32);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, select {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 3px solid var(--ring-focus);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. 상단 헤더 & 대시보드 스타일
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .header-inner {
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-title .env-part {
+      color: var(--brand-primary);
+    }
+
+    .brand-title .quiz-part {
+      color: var(--brand-accent);
+    }
+
+    .brand-subtitle {
+      margin: 3px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-card);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .stat-chip.correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .stat-chip.wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .stat-chip.streak {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 1px solid var(--border-card);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      background-color: var(--bg-elevated);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-card);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--brand-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-card);
+    }
+
+    .filter-group, .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .select-control {
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tool-btn {
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-card);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--brand-secondary);
+    }
+
+    .tool-btn.primary {
+      background-color: #0d9488;
+      border-color: #0d9488;
+      color: #ffffff;
+    }
+
+    .tool-btn.primary:hover {
+      background-color: #0f766e;
+    }
+
+    .tool-btn.danger-soft {
+      color: var(--wrong-text);
+    }
+
+    .tool-btn.danger-soft:hover {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    /* =========================================================================
+       3. 알림 배너 & 1~100 번호 그리드 패널
+       ========================================================================= */
+    .banner-wrap {
+      margin-top: 14px;
+    }
+
+    .banner-box {
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .banner-box.warn {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .grid-panel {
+      margin-top: 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.22s ease;
+    }
+
+    .grid-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .grid-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .legend-list {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    @media (max-width: 540px) {
+      .question-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .grid-num-btn {
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-card);
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform 0.12s ease;
+    }
+
+    .grid-num-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .grid-num-btn.is-correct {
+      background-color: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .grid-num-btn.is-wrong {
+      background-color: #f43f5e;
+      border-color: #f43f5e;
+      color: #ffffff;
+    }
+
+    .grid-num-btn.is-current {
+      box-shadow: 0 0 0 2px var(--brand-accent);
+      font-weight: 900;
+    }
+
+    /* =========================================================================
+       4. 메인 퀴즈 카드 & 결과 요약 화면
+       ========================================================================= */
+    .main-area {
+      flex: 1;
+      padding-top: 22px;
+      padding-bottom: 32px;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.24s ease;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 36px;
+      }
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-num {
+      padding: 5px 13px;
+      border-radius: 999px;
+      background-color: #047857;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-cat {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      color: var(--brand-primary);
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .q-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .q-title {
+      margin: 0 0 24px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    @media (min-width: 640px) {
+      .q-title {
+        font-size: 24px;
+      }
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border-card);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--brand-secondary);
+      background-color: var(--bg-elevated);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    @media (min-width: 640px) {
+      .option-text {
+        font-size: 16px;
+      }
+    }
+
+    .option-btn.opt-correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      box-shadow: 0 0 0 1px var(--correct-border);
+    }
+
+    .option-btn.opt-correct .option-key {
+      background-color: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .option-btn.opt-wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .option-btn.opt-wrong .option-key {
+      background-color: #f43f5e;
+      border-color: #f43f5e;
+      color: #ffffff;
+    }
+
+    .option-btn.opt-dimmed {
+      opacity: 0.52;
+    }
+
+    .status-pill {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .status-pill.correct {
+      background-color: #10b981;
+      color: #ffffff;
+    }
+
+    .status-pill.wrong {
+      background-color: #f43f5e;
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: fadeSlideUp 0.2s ease;
+    }
+
+    .feedback-box.correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .feedback-box.wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .feedback-icon {
+      font-size: 20px;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    .feedback-title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .feedback-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .nav-bar {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border-card);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background-color: var(--bg-elevated);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.next {
+      background: var(--brand-gradient);
+      border: none;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+    }
+
+    .nav-indicator {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    /* 요약 화면 전용 */
+    .summary-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .summary-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .rank-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      font-size: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .rank-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      color: var(--brand-primary);
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .summary-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .summary-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .metric-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .metric-box {
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border-card);
+      background-color: var(--bg-subtle);
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .metric-val {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .cat-panel {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border-card);
+      background-color: var(--bg-subtle);
+      margin-bottom: 24px;
+    }
+
+    .cat-panel-title {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .cat-row {
+      margin-bottom: 12px;
+    }
+
+    .cat-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cat-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .cat-bar-bg {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background-color: var(--border-card);
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--brand-gradient);
+      transition: width 0.4s ease;
+    }
+
+    .wrong-review-box {
+      margin-bottom: 24px;
+    }
+
+    .wrong-review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--wrong-text);
+    }
+
+    .wrong-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wrong-item-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--wrong-border);
+      background-color: var(--wrong-bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .wrong-item-btn:hover {
+      filter: brightness(0.98);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       5. 푸터 & 애니메이션
+       ========================================================================= */
+    .site-footer {
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 12px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border-light);
+      background-color: var(--bg-surface);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 브랜드 헤더 & 실시간 대시보드 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a href="#top" id="brand-logo" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="brand-title">
+              <span class="env-part">environment</span><span class="quiz-part">.quiz</span>
+            </div>
+            <p class="brand-subtitle">지구 온난화 쉬운 100문제 · 독립 실행형 에코 퀴즈</p>
+          </div>
+        </a>
+
+        <div class="stats-row" aria-label="실시간 학습 현황">
+          <span id="stat-progress" class="stat-chip">진행 0 / 100</span>
+          <span id="stat-correct" class="stat-chip correct">정답 0</span>
+          <span id="stat-wrong" class="stat-chip wrong">오답 0</span>
+          <span id="stat-streak" class="stat-chip streak" title="연속 정답 기록">🔥 0연속</span>
+          <button id="btn-theme" type="button" class="theme-btn" aria-label="라이트/다크 테마 전환" title="테마 전환">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <select id="mode-select" class="select-control" aria-label="10문제 세트 및 풀이 모드 선택">
+            <option value="all">🌍 전체 100문제 풀기</option>
+            <option value="0-9">세트 1 (1~10번)</option>
+            <option value="10-19">세트 2 (11~20번)</option>
+            <option value="20-29">세트 3 (21~30번)</option>
+            <option value="30-39">세트 4 (31~40번)</option>
+            <option value="40-49">세트 5 (41~50번)</option>
+            <option value="50-59">세트 6 (51~60번)</option>
+            <option value="60-69">세트 7 (61~70번)</option>
+            <option value="70-79">세트 8 (71~80번)</option>
+            <option value="80-89">세트 9 (81~90번)</option>
+            <option value="90-99">세트 10 (91~100번)</option>
+            <option value="wrong">🔁 오답만 다시 풀기</option>
+          </select>
+
+          <select id="category-select" class="select-control" aria-label="주제별 필터 선택">
+            <option value="ALL">주제: 전체</option>
+            <option value="온실효과·원인">온실효과·원인</option>
+            <option value="기후·생태 영향">기후·생태 영향</option>
+            <option value="에너지·친환경 실천">에너지·친환경 실천</option>
+            <option value="국제·용어">국제·용어</option>
+          </select>
+        </div>
+
+        <div class="action-group">
+          <button id="btn-toggle-grid" type="button" class="tool-btn">🔢 1~100 번호표</button>
+          <button id="btn-summary" type="button" class="tool-btn primary">📊 결과 요약</button>
+          <button id="btn-reset" type="button" class="tool-btn danger-soft">초기화</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 인라인 알림 / 초기화 확인 배너 -->
+  <div id="banner-area" class="container banner-wrap hidden"></div>
+
+  <!-- 1~100번 문항 이동 그리드 -->
+  <section id="grid-panel" class="container hidden" aria-label="1번부터 100번까지 문항 이동">
+    <div class="grid-panel">
+      <div class="grid-header">
+        <h2 class="grid-title">1~100번 문항 바로 이동</h2>
+        <div class="legend-list">
+          <span><i class="legend-dot" style="background:#10b981;"></i>정답</span>
+          <span><i class="legend-dot" style="background:#f43f5e;"></i>오답</span>
+          <span><i class="legend-dot" style="background:#94a3b8;"></i>미풀이</span>
+        </div>
+      </div>
+      <div id="question-grid" class="question-grid"></div>
+    </div>
+  </section>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="container main-area">
+    <!-- 퀴즈 카드 -->
+    <article id="quiz-card" class="card">
+      <div class="q-meta">
+        <div class="q-badges">
+          <span id="q-number-badge" class="badge-num">Q.001 / 100</span>
+          <span id="q-category-badge" class="badge-cat">온실효과·원인</span>
+        </div>
+        <span id="q-hint" class="q-hint">단축키: 1~4번 선택 · Enter / → 다음 · ← 이전</span>
+      </div>
+
+      <h1 id="q-text" class="q-title">문제를 불러오는 중입니다...</h1>
+
+      <div id="options-container" class="options-list" role="radiogroup" aria-label="객관식 보기"></div>
+
+      <div id="feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
+        <span id="feedback-icon" class="feedback-icon">✅</span>
+        <div>
+          <p id="feedback-title" class="feedback-title">정답입니다!</p>
+          <p id="feedback-desc" class="feedback-desc"></p>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <button id="btn-prev" type="button" class="nav-btn">← 이전 문제</button>
+        <span id="nav-indicator" class="nav-indicator">1 / 100</span>
+        <button id="btn-next" type="button" class="nav-btn next">다음 문제 →</button>
+      </div>
+    </article>
+
+    <!-- 결과 요약 화면 -->
+    <section id="summary-card" class="card hidden" aria-label="퀴즈 결과 요약">
+      <div class="summary-inner">
+        <div class="summary-head">
+          <div id="rank-avatar" class="rank-avatar">🌱</div>
+          <div id="rank-tag" class="rank-tag">에코 새싹 탐험가</div>
+          <h2 class="summary-title">environment.quiz 결과 리포트</h2>
+          <p id="summary-sub" class="summary-sub">지구 온난화 쉬운 100문제 학습 현황입니다.</p>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-box">
+            <div class="metric-label">풀이 완료</div>
+            <div id="sum-answered" class="metric-val">0 / 100</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">정답 수</div>
+            <div id="sum-correct" class="metric-val" style="color:var(--correct-text);">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">오답 수</div>
+            <div id="sum-wrong" class="metric-val" style="color:var(--wrong-text);">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">정답률</div>
+            <div id="sum-accuracy" class="metric-val" style="color:var(--brand-accent);">0%</div>
+          </div>
+        </div>
+
+        <div class="cat-panel">
+          <h3 class="cat-panel-title">주제별 정답률 막대 그래프</h3>
+          <div id="category-bars"></div>
+        </div>
+
+        <div id="wrong-review-box" class="wrong-review-box hidden">
+          <div class="wrong-review-head">
+            <span>틀린 문제 복습 목록 (클릭 시 해당 문제로 이동)</span>
+            <span id="wrong-review-count">0문제</span>
+          </div>
+          <div id="wrong-review-list" class="wrong-list"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button id="btn-resume" type="button" class="nav-btn next">계속 문제 풀기</button>
+          <button id="btn-retry-wrong" type="button" class="nav-btn">🔁 오답만 다시 풀기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <strong>environment.quiz</strong> · 지구 온난화 쉬운 100문제 독립형 웹 애플리케이션 · 로컬 저장소 자동 저장
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 지구 온난화 & 기후 변화 쉬운 100문제 내장 데이터 (1~55 기초 + 56~100 확장)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        category: "온실효과·원인",
+        question: "지구 온난화는 주로 무엇이 높아지는 현상을 말하나요?",
+        options: ["지구의 평균 기온", "달의 공전 속도", "지구의 자전 기울기", "바다의 소금 농도"],
+        answerIndex: 0,
+        explanation: "지구 온난화는 대기 중 온실가스 증가 등으로 인해 지구의 평균 기온이 장기적으로 상승하는 현상을 말합니다."
+      },
+      {
+        id: 2,
+        category: "온실효과·원인",
+        question: "지구 온난화를 일으키는 주된 원인 중 하나로 꼽히는 것은 무엇인가요?",
+        options: ["밤하늘 별빛 증가", "온실가스 배출 증가", "바닷물 밀물과 썰물", "계절풍의 방향 변화"],
+        answerIndex: 1,
+        explanation: "화석 연료 사용과 산업 활동 등으로 온실가스 배출이 크게 늘어나면서 지구 열이 우주로 빠져나가지 못해 온난화가 심해집니다."
+      },
+      {
+        id: 3,
+        category: "온실효과·원인",
+        question: "대표적인 온실가스에 해당하는 기체는 무엇인가요?",
+        options: ["산소", "헬륨", "이산화탄소", "아르곤"],
+        answerIndex: 2,
+        explanation: "이산화탄소(CO₂)는 화석 연료 연소 시 가장 많이 배출되는 대표적인 온실가스입니다."
+      },
+      {
+        id: 4,
+        category: "온실효과·원인",
+        question: "이산화탄소 배출을 크게 늘리는 주요 에너지원은 무엇인가요?",
+        options: ["태양광 에너지", "풍력 에너지", "지열 에너지", "석탄과 석유 같은 화석 연료"],
+        answerIndex: 3,
+        explanation: "석탄, 석유, 천연가스 같은 화석 연료를 태워 에너지를 얻을 때 많은 양의 이산화탄소가 대기 중으로 배출됩니다."
+      },
+      {
+        id: 5,
+        category: "기후·생태 영향",
+        question: "지구 온난화가 계속되면 극지방의 빙하는 어떻게 되나요?",
+        options: ["녹아서 줄어든다", "더 두꺼워지고 넓어진다", "모래로 변한다", "아무 변화가 없다"],
+        answerIndex: 0,
+        explanation: "지구 기온과 바닷물 온도가 올라가면 북극과 남극, 고산 지대의 빙하가 빠르게 녹아 면적과 두께가 줄어듭니다."
+      },
+      {
+        id: 6,
+        category: "기후·생태 영향",
+        question: "빙하가 녹고 바닷물이 따뜻해지면 어떤 현상이 나타나나요?",
+        options: ["바다 면적 축소", "해수면 상승", "바닷물 결빙 확대", "지하수 증가"],
+        answerIndex: 1,
+        explanation: "육지의 빙하가 녹은 물이 바다로 흘러들고, 따뜻해진 바닷물의 부피가 팽창하면서 해수면이 높아집니다."
+      },
+      {
+        id: 7,
+        category: "온실효과·원인",
+        question: "온실 효과는 원래 지구에 어떤 역할을 하나요?",
+        options: ["지구를 얼음 행성으로 만든다", "태양 빛을 100% 차단한다", "지구를 적당히 따뜻하게 유지해 생명체가 살 수 있게 한다", "바람이 불지 않게 막아준다"],
+        answerIndex: 2,
+        explanation: "자연적인 온실 효과 덕분에 지구는 영하로 꽁꽁 얼어붙지 않고 생명체가 살아가기에 알맞은 평균 기온을 유지할 수 있습니다."
+      },
+      {
+        id: 8,
+        category: "온실효과·원인",
+        question: "왜 '온실'이라는 이름이 붙었나요?",
+        options: ["식물이 초록색이라서", "온도가 항상 0도라서", "물이 끓는 모습과 같아서", "유리 온실처럼 열을 가두는 성질과 비슷해서"],
+        answerIndex: 3,
+        explanation: "태양 빛은 통과시키고 지표면에서 나가는 열은 붙잡아 내부를 따뜻하게 유지하는 유리 온실의 원리와 닮아 온실 효과라고 부릅니다."
+      },
+      {
+        id: 9,
+        category: "온실효과·원인",
+        question: "숲을 많이 베어 내는 산림 벌채가 지구 온난화에 미치는 영향은 무엇인가요?",
+        options: ["이산화탄소를 흡수할 나무가 줄어 온난화가 심해진다", "대기 중 산소가 갑자기 폭발적으로 늘어난다", "지구 기온이 빠르게 내려간다", "해수면이 낮아진다"],
+        answerIndex: 0,
+        explanation: "나무는 광합성을 통해 이산화탄소를 흡수하는 중요한 탄소 흡수원이므로, 숲이 줄어들면 대기 중 온실가스가 더 빨리 쌓입니다."
+      },
+      {
+        id: 10,
+        category: "에너지·친환경 실천",
+        question: "일상생활에서 온실가스를 줄이는 데 도움이 되는 행동은 무엇인가요?",
+        options: ["빈방의 불을 항상 켜 두기", "가까운 거리는 걷거나 자전거 타기", "일회용 컵을 매일 여러 개 쓰기", "여름철 에어컨을 최대로 틀고 창문 열기"],
+        answerIndex: 1,
+        explanation: "가까운 거리를 걷거나 자전거로 이동하면 자동차 연료 소비와 배기가스 배출을 직접 줄일 수 있습니다."
+      },
+      {
+        id: 11,
+        category: "에너지·친환경 실천",
+        question: "다음 중 재생 에너지에 해당하는 것은 무엇인가요?",
+        options: ["무연탄", "경유", "태양광 에너지", "휘발유"],
+        answerIndex: 2,
+        explanation: "태양광 에너지는 햇빛을 이용해 전기를 생산하는 깨끗하고 고갈되지 않는 대표적인 재생 에너지입니다."
+      },
+      {
+        id: 12,
+        category: "에너지·친환경 실천",
+        question: "바람의 힘을 이용해 전기를 만드는 발전 방식은 무엇인가요?",
+        options: ["화력 발전", "원자력 발전", "조력 발전", "풍력 발전"],
+        answerIndex: 3,
+        explanation: "풍력 발전은 바람이 풍차 날개를 돌리는 운동 에너지를 전기 에너지로 바꾸는 친환경 발전 방식입니다."
+      },
+      {
+        id: 13,
+        category: "온실효과·원인",
+        question: "메탄(CH4)은 어떤 온실가스인가요?",
+        options: ["이산화탄소보다 단위 질량당 온실 효과가 큰 기체", "온실 효과가 전혀 없는 기체", "오직 우주에만 존재하는 기체", "바닷물을 얼리는 기체"],
+        answerIndex: 0,
+        explanation: "메탄은 가축의 소화 과정, 논농사, 쓰레기 매립지 등에서 나오며 같은 무게의 이산화탄소보다 열을 가두는 힘이 훨씬 큽니다."
+      },
+      {
+        id: 14,
+        category: "기후·생태 영향",
+        question: "지구 온난화로 인해 잦아질 수 있는 기상 현상은 무엇인가요?",
+        options: ["연중 일정한 봄 날씨", "폭염과 집중호우 같은 극단적 날씨", "구름이 전혀 없는 하늘", "바람이 멈추는 현상"],
+        answerIndex: 1,
+        explanation: "대기와 바다에 열에너지와 수증기가 많아지면서 폭염, 폭우, 가뭄, 강력한 태풍 같은 이상 기상이 잦아집니다."
+      },
+      {
+        id: 15,
+        category: "기후·생태 영향",
+        question: "해수면이 상승하면 어떤 지역이 가장 큰 위협을 받을 수 있나요?",
+        options: ["해발 3,000m 고산 지대", "사막 한가운데 내륙 도시", "해안가 도시와 낮은 섬나라", "깊은 산속 마을"],
+        answerIndex: 2,
+        explanation: "바다 높이가 올라가면 해발 고도가 낮은 섬나라와 바닷가 저지대 도시가 침수되거나 태풍 해일 피해를 입기 쉽습니다."
+      },
+      {
+        id: 16,
+        category: "기후·생태 영향",
+        question: "북극곰이 기후 변화로 어려움을 겪는 주된 이유는 무엇인가요?",
+        options: ["바닷물이 너무 짜져서", "북극에 나무가 너무 많이 자라서", "눈이 너무 많이 내려서", "사냥과 이동에 필요한 바다 얼음(해빙)이 줄어들어서"],
+        answerIndex: 3,
+        explanation: "북극곰은 바다 얼음 위를 걸어 다니며 물범 등을 사냥하는데, 온난화로 해빙이 일찍 녹아 먹이를 구하기 어려워지고 있습니다."
+      },
+      {
+        id: 17,
+        category: "에너지·친환경 실천",
+        question: "나무를 심는 활동이 지구 온난화 완화에 도움이 되는 이유는 무엇인가요?",
+        options: ["나무가 자라면서 이산화탄소를 흡수하기 때문", "나무가 석탄을 만들어 내기 때문", "나무가 바람을 막아 지구를 멈추기 때문", "나무가 바닷물을 마시기 때문"],
+        answerIndex: 0,
+        explanation: "나무는 광합성을 하면서 공기 중의 이산화탄소를 흡수해 줄기와 잎, 뿌리에 탄소를 저장합니다."
+      },
+      {
+        id: 18,
+        category: "에너지·친환경 실천",
+        question: "여름철 실내 냉방 온도를 적절히 설정하는 것이 좋은 이유는 무엇인가요?",
+        options: ["에어컨 수명이 100년 늘어나서", "전력 사용량을 줄여 온실가스 배출을 줄일 수 있기 때문", "실내 습도가 0%가 되어서", "집 안 공기가 무거워져서"],
+        answerIndex: 1,
+        explanation: "전기를 생산할 때 화력 발전이 많이 쓰이므로, 적정 냉방 온도를 지키면 전력 소비와 온실가스 배출을 함께 줄일 수 있습니다."
+      },
+      {
+        id: 19,
+        category: "에너지·친환경 실천",
+        question: "대중교통 이용을 늘리면 어떤 점이 좋을까요?",
+        options: ["도로 위 자동차 수가 늘어난다", "개인당 연료 소비가 더 커진다", "1인당 연료 소비와 온실가스 배출을 줄일 수 있다", "주차 공간이 더 많이 필요하다"],
+        answerIndex: 2,
+        explanation: "버스나 지하철은 한 번에 많은 사람을 수송하므로 승용차를 각자 탈 때보다 1인당 탄소 배출량이 크게 줄어듭니다."
+      },
+      {
+        id: 20,
+        category: "국제·용어",
+        question: "전 세계가 기후 변화에 함께 대응하기 위해 체결한 대표적인 국제 협약은 무엇인가요?",
+        options: ["런던 올림픽 헌장", "제네바 조약", "베르사유 조약", "파리 협정"],
+        answerIndex: 3,
+        explanation: "2015년 채택된 파리 협정은 지구 평균 기온 상승을 산업화 이전 대비 2℃보다 훨씬 아래로, 나아가 1.5℃로 제한하기 위해 세계 각국이 맺은 약속입니다."
+      },
+      {
+        id: 21,
+        category: "기후·생태 영향",
+        question: "바다가 이산화탄소를 너무 많이 흡수하면 어떤 현상이 일어날 수 있나요?",
+        options: ["해양 산성화", "바닷물의 담수화", "바다 색깔의 완전 투명화", "파도의 소멸"],
+        answerIndex: 0,
+        explanation: "대기 중 이산화탄소가 바닷물에 녹아들면 바닷물의 산성도가 높아지는 해양 산성화가 진행되어 조개류와 산호 등에 피해를 줍니다."
+      },
+      {
+        id: 22,
+        category: "기후·생태 영향",
+        question: "산호초가 백화 현상을 겪는 주요 원인 중 하나는 무엇인가요?",
+        options: ["바닷물이 너무 차가워져서", "바닷물 수온 상승", "바다에 모래가 없어져서", "물고기가 너무 많아서"],
+        answerIndex: 1,
+        explanation: "바닷물 온도가 높아지면 산호와 공생하던 미세 조류가 빠져나가 산호가 하얗게 변하고 약해지는 백화 현상이 발생합니다."
+      },
+      {
+        id: 23,
+        category: "기후·생태 영향",
+        question: "가뭄이 길어지면 어떤 문제가 생길 수 있나요?",
+        options: ["홍수가 매일 발생한다", "바닷물이 강으로 역류해 농사가 잘된다", "농작물 수확량 감소와 물 부족", "강수량이 너무 많아진다"],
+        answerIndex: 2,
+        explanation: "비가 오지 않고 땅이 메마르는 가뭄이 길어지면 식수와 농업용수가 부족해지고 곡물과 채소 수확량이 크게 줄어듭니다."
+      },
+      {
+        id: 24,
+        category: "에너지·친환경 실천",
+        question: "에너지 효율 등급이 높은 가전제품을 쓰면 좋은 점은 무엇인가요?",
+        options: ["크기가 항상 더 크다", "전기를 더 많이 소모한다", "물 없이도 세탁이 된다", "같은 일을 하면서 전기를 덜 쓴다"],
+        answerIndex: 3,
+        explanation: "에너지 소비효율 1등급에 가까운 제품은 적은 전력으로도 같은 성능을 내어 전기요금과 탄소 배출을 모두 아껴줍니다."
+      },
+      {
+        id: 25,
+        category: "에너지·친환경 실천",
+        question: "음식물 쓰레기를 줄이는 것이 기후 변화 대응에 도움이 되는 이유는 무엇인가요?",
+        options: ["음식을 생산·운반·폐기하는 과정에서 쓰이는 자원과 온실가스를 줄일 수 있기 때문", "음식물 쓰레기가 얼음을 녹이기 때문", "음식물 쓰레기에서 산소가 나오기 때문", "냉장고 크기를 줄일 수 있기 때문"],
+        answerIndex: 0,
+        explanation: "먹을 만큼만 조리하고 남기지 않으면 식재료 생산·유통·처리 과정에서 발생하는 메탄과 이산화탄소를 줄일 수 있습니다."
+      },
+      {
+        id: 26,
+        category: "국제·용어",
+        question: "탄소 중립(Net Zero)이란 무엇을 뜻하나요?",
+        options: ["탄소를 지금보다 2배 더 배출하는 것", "배출하는 온실가스와 흡수·제거하는 온실가스의 양을 실질적으로 0으로 만드는 것", "모든 식물을 없애는 것", "전기 사용을 완전히 중단하는 것"],
+        answerIndex: 1,
+        explanation: "탄소 중립은 온실가스 배출을 최대한 줄이고, 남은 배출량은 숲 조성이나 탄소 포집 기술 등으로 흡수해 순배출량을 '0'으로 맞추는 것입니다."
+      },
+      {
+        id: 27,
+        category: "국제·용어",
+        question: "지구 온난화와 날씨의 차이를 쉽게 설명한 것은 무엇인가요?",
+        options: ["둘은 완전히 똑같은 단어다", "날씨는 100년 단위이고 기후는 1시간 단위다", "날씨는 며칠간의 짧은 대기 상태이고, 기후 변화는 수십 년 이상의 장기적인 변화다", "기후 변화는 비 오는 날만 뜻한다"],
+        answerIndex: 2,
+        explanation: "오늘 날씨가 춥더라도 수십 년 동안의 지구 전체 평균 기온 추세를 보면 분명히 상승하고 있으며, 이것이 기후 변화입니다."
+      },
+      {
+        id: 28,
+        category: "온실효과·원인",
+        question: "화석 연료가 만들어지는 데는 보통 얼마나 긴 시간이 걸리나요?",
+        options: ["약 1주일", "약 10년", "약 100년", "수백만 년 이상의 아주 긴 시간"],
+        answerIndex: 3,
+        explanation: "석탄과 석유는 고대 동식물의 유해가 땅속에서 수백만 년 이상 높은 열과 압력을 받아 만들어진 재생 불가능한 자원입니다."
+      },
+      {
+        id: 29,
+        category: "에너지·친환경 실천",
+        question: "재활용을 생활화하는 것이 왜 도움이 되나요?",
+        options: ["새 원료를 채취하고 가공할 때 드는 에너지와 온실가스를 줄일 수 있기 때문", "쓰레기 무게가 두 배로 늘어나기 때문", "플라스틱이 자연에서 1일 만에 분해되기 때문", "종이를 더 많이 베어낼 수 있기 때문"],
+        answerIndex: 0,
+        explanation: "캔, 병, 종이, 플라스틱을 올바르게 분리배출해 재활용하면 새 제품을 처음부터 만들 때보다 에너지를 훨씬 적게 씁니다."
+      },
+      {
+        id: 30,
+        category: "에너지·친환경 실천",
+        question: "전기차를 충전할 때 전기가 주로 화력 발전에서 만들어진다면 어떤 점이 중요해지나요?",
+        options: ["자동차 바퀴 수를 늘리는 것", "발전 과정에서 재생 에너지 비중을 높이는 것", "주유소를 더 많이 짓는 것", "차량 색상을 어둡게 칠하는 것"],
+        answerIndex: 1,
+        explanation: "전기차는 주행 중 배기가스를 내지 않지만, 충전용 전기를 태양광·풍력 같은 재생 에너지로 생산할수록 진정한 친환경 효과가 커집니다."
+      },
+      {
+        id: 31,
+        category: "온실효과·원인",
+        question: "대기 중 온실가스 농도가 높아지면 지표면에서 우주로 빠져나가는 열은 어떻게 되나요?",
+        options: ["전부 순식간에 우주로 사라진다", "차가운 얼음으로 변한다", "일부가 다시 지표면 쪽으로 되돌아와 머무는 양이 늘어난다", "달로 이동한다"],
+        answerIndex: 2,
+        explanation: "온실가스가 두꺼운 이불처럼 적외선 열을 흡수했다가 다시 지표면 방향으로 방출하면서 지구가 점점 더워집니다."
+      },
+      {
+        id: 32,
+        category: "온실효과·원인",
+        question: "다음 중 열을 잘 반사하는 표면은 무엇인가요?",
+        options: ["검은 아스팔트 도로", "어두운 짙은 바닷물", "검은색 지붕", "밝고 흰 눈과 얼음 표면"],
+        answerIndex: 3,
+        explanation: "흰 눈과 얼음은 햇빛(태양 복사 에너지)을 거울처럼 우주 쪽으로 많이 반사해 지구가 과열되는 것을 막아주는 역할을 합니다."
+      },
+      {
+        id: 33,
+        category: "기후·생태 영향",
+        question: "흰 눈과 얼음이 녹아 어두운 바다나 땅이 드러나면 어떤 일이 벌어지나요?",
+        options: ["햇빛을 더 많이 흡수해 온난화가 더 빨라질 수 있다", "햇빛을 더 많이 반사해 지구가 식는다", "바닷물이 즉시 다시 언다", "구름이 사라진다"],
+        answerIndex: 0,
+        explanation: "반사율이 높은 얼음이 줄고 어두운 지표면이 넓어지면 태양 열을 더 많이 흡수해 기온이 더 빠르게 오르는 악순환이 생깁니다."
+      },
+      {
+        id: 34,
+        category: "에너지·친환경 실천",
+        question: "일상에서 텀블러나 장바구니를 쓰면 좋은 이유는 무엇인가요?",
+        options: ["무게가 무거워 운동만 된다", "일회용 컵과 비닐봉투 사용을 줄여 자원 절약에 도움이 된다", "물을 끓일 필요가 없어진다", "플라스틱 생산량이 늘어난다"],
+        answerIndex: 1,
+        explanation: "다회용 텀블러와 장바구니를 사용하면 일회용품 생산과 소각·매립 과정에서 나오는 온실가스와 쓰레기를 줄일 수 있습니다."
+      },
+      {
+        id: 35,
+        category: "기후·생태 영향",
+        question: "기후 변화는 누구에게 영향을 미치나요?",
+        options: ["북극에 사는 동물에게만 영향을 미친다", "바닷가 주민에게만 영향을 미친다", "전 세계 모든 사람과 생태계에 영향을 미친다", "과학자들에게만 영향을 미친다"],
+        answerIndex: 2,
+        explanation: "대기와 바다는 하나로 연결되어 있어 기후 변화는 전 세계 모든 나라의 사람, 동식물, 농업과 경제 전반에 영향을 줍니다."
+      },
+      {
+        id: 36,
+        category: "기후·생태 영향",
+        question: "계절 변화가 빨라지거나 늦어지는 현상은 무엇과 관련이 깊나요?",
+        options: ["달의 모양 변화", "지구의 크기가 커지는 현상", "별자리의 위치", "기후 변화와 평균 기온 상승"],
+        answerIndex: 3,
+        explanation: "평균 기온이 올라가면서 봄꽃이 예년보다 일찍 피거나 여름이 길어지고 겨울이 짧아지는 등 계절의 리듬이 달라지고 있습니다."
+      },
+      {
+        id: 37,
+        category: "에너지·친환경 실천",
+        question: "에너지 절약을 위해 실천할 수 있는 쉬운 습관은 무엇인가요?",
+        options: ["사용하지 않는 기기의 플러그를 뽑거나 대기 전력을 줄이기", "컴퓨터를 24시간 켜 두기", "창문을 열고 난방기 최대로 틀기", "낮에도 모든 전등을 켜 두기"],
+        answerIndex: 0,
+        explanation: "쓰지 않는 전자제품의 플러그를 뽑거나 멀티탭 스위치를 끄면 낭비되는 대기 전력을 막아 에너지를 절약할 수 있습니다."
+      },
+      {
+        id: 38,
+        category: "국제·용어",
+        question: "기후 변화에 '적응'한다는 것은 어떤 뜻인가요?",
+        options: ["기후 변화를 완전히 무시하는 것", "이미 나타나거나 예상되는 기후 변화에 맞춰 생활과 사회 시스템을 대비하고 바꾸는 것", "온실가스를 더 많이 배출하는 것", "숲을 모두 도시로 바꾸는 것"],
+        answerIndex: 1,
+        explanation: "폭염 쉼터 설치, 홍수 대비 배수 시설 개선, 더위에 강한 품종 재배처럼 변화된 기후 피해를 줄이기 위해 대비하는 것이 '적응'입니다."
+      },
+      {
+        id: 39,
+        category: "국제·용어",
+        question: "기후 변화 '완화'는 주로 무엇을 목표로 하나요?",
+        options: ["바닷물 온도를 더 높이는 것", "석탄 발전소를 늘리는 것", "온실가스 배출을 줄이고 흡수량을 늘려 온난화 자체를 늦추는 것", "날씨 예보를 중단하는 것"],
+        answerIndex: 2,
+        explanation: "재생 에너지 전환, 에너지 절약, 산림 보호 등을 통해 온난화의 근본 원인인 온실가스 농도 증가를 억제하는 활동이 '완화'입니다."
+      },
+      {
+        id: 40,
+        category: "기후·생태 영향",
+        question: "도시 지역이 주변 시골보다 더 더운 현상을 무엇이라고 하나요?",
+        options: ["해륙풍 현상", "오로라 현상", "백야 현상", "도시 열섬 현상"],
+        answerIndex: 3,
+        explanation: "아스팔트와 콘크리트 건물, 자동차 열기, 녹지 부족 때문에 도시 기온이 주변 교외보다 높게 나타나는 현상을 도시 열섬 현상이라고 합니다."
+      },
+      {
+        id: 41,
+        category: "에너지·친환경 실천",
+        question: "도시 열섬 현상을 줄이는 데 도움이 되는 요소는 무엇인가요?",
+        options: ["공원과 가로수, 옥상 녹화 늘리기", "아스팔트 도로 넓히기", "나무를 모두 베어내기", "에어컨 실외기 늘리기"],
+        answerIndex: 0,
+        explanation: "도심 속 공원과 가로수, 옥상 정원은 그늘을 만들고 식물의 증산 작용으로 주변 열기를 식혀 열섬 현상을 완화합니다."
+      },
+      {
+        id: 42,
+        category: "온실효과·원인",
+        question: "다음 중 화석 연료가 아닌 것은 무엇인가요?",
+        options: ["석탄", "태양열", "석유", "천연가스"],
+        answerIndex: 1,
+        explanation: "석탄, 석유, 천연가스는 땅속에서 캐내는 화석 연료이며, 태양열은 태양이 보내주는 재생 에너지입니다."
+      },
+      {
+        id: 43,
+        category: "기후·생태 영향",
+        question: "지구 온난화가 진행되면 산불 위험은 어떻게 될 수 있나요?",
+        options: ["산불이 아예 사라진다", "나무가 불에 타지 않게 변한다", "고온과 건조한 날씨가 늘어나 대형 산불 위험이 커질 수 있다", "산불이 물속에서만 일어난다"],
+        answerIndex: 2,
+        explanation: "기온이 높고 대기와 토양이 건조해지면 작은 불씨도 큰 산불로 번지기 쉬워지며, 산불은 또다시 많은 이산화탄소를 내뿜습니다."
+      },
+      {
+        id: 44,
+        category: "에너지·친환경 실천",
+        question: "종이컵 대신 개인 컵을 쓰는 것이 좋은 이유는 무엇인가요?",
+        options: ["종이컵이 쇠로 만들어져서", "개인 컵은 씻지 않아도 되어서", "종이컵을 쓰면 물이 얼어서", "반복 사용으로 일회용품 쓰레기와 제작 에너지를 줄일 수 있기 때문"],
+        answerIndex: 3,
+        explanation: "종이컵은 내부가 플라스틱으로 코팅되어 재활용이 까다롭고 나무와 에너지가 많이 드므로 개인 컵을 반복 사용하는 것이 좋습니다."
+      },
+      {
+        id: 45,
+        category: "국제·용어",
+        question: "기후 위기라는 표현을 쓰는 이유는 무엇인가요?",
+        options: ["기후 변화의 속도와 피해가 단순한 변동을 넘어 심각한 위협이 되고 있기 때문", "날씨가 매일 맑기만 해서", "지구가 너무 추워지고 있어서", "기후가 전혀 변하지 않아서"],
+        answerIndex: 0,
+        explanation: "기후 변화가 생태계 파괴, 식량난, 자연재해 등 인류의 생존과 일상을 위협하는 시급한 문제임을 강조하기 위해 '기후 위기'라고 부릅니다."
+      },
+      {
+        id: 46,
+        category: "기후·생태 영향",
+        question: "물 부족 문제를 겪는 지역이 늘어날 수 있는 이유는 무엇인가요?",
+        options: ["바닷물을 그대로 마실 수 있어서", "강수 패턴 변화, 가뭄 증가, 빙하 감소 등이 겹치기 때문", "지구상의 물이 우주로 날아가서", "강물이 모두 하늘로 솟구쳐서"],
+        answerIndex: 1,
+        explanation: "고산 빙하가 줄어 강물 공급이 감소하고 지역별 비 내리는 양이 불규칙해지면서 가뭄과 물 부족을 겪는 곳이 늘어납니다."
+      },
+      {
+        id: 47,
+        category: "에너지·친환경 실천",
+        question: "학교나 집에서 할 수 있는 간단한 탄소 줄이기 활동이 아닌 것은 무엇인가요?",
+        options: ["빈 교실 전등 끄기", "양치할 때 물컵 사용하기", "냉장고 문을 열어 둔 채 간식 고르기", "이메일함 불필요한 메일 정리하기"],
+        answerIndex: 2,
+        explanation: "냉장고 문을 오래 열어 두면 내부 온도가 올라가 다시 식히기 위해 더 많은 전기를 소비하게 됩니다."
+      },
+      {
+        id: 48,
+        category: "국제·용어",
+        question: "지구의 날은 보통 매년 몇 월 며칠인가요?",
+        options: ["1월 1일", "8월 15일", "12월 25일", "4월 22일"],
+        answerIndex: 3,
+        explanation: "매년 4월 22일은 지구 환경 오염 문제의 심각성을 알리고 자연을 보호하기 위해 제정된 '지구의 날'입니다."
+      },
+      {
+        id: 49,
+        category: "에너지·친환경 실천",
+        question: "온실가스 배출을 줄이기 위해 교통 분야에서 할 수 있는 노력은 무엇인가요?",
+        options: ["도보·자전거·대중교통 이용과 친환경차 보급 확대", "혼자 탈 때도 대형 화물차 이용하기", "가까운 거리도 무조건 승용차 타기", "자동차 공회전 오래 하기"],
+        answerIndex: 0,
+        explanation: "교통 부문은 온실가스 배출 비중이 큰 분야이므로 대중교통 이용 활성화와 전기차·수소차 전환이 중요합니다."
+      },
+      {
+        id: 50,
+        category: "국제·용어",
+        question: "지구 온난화를 막기 위해 필요한 태도로 가장 알맞은 것은 무엇인가요?",
+        options: ["나 혼자만 노력하면 되니 법과 제도는 필요 없다", "개인 실천과 함께 기업·정부·국제사회의 협력이 함께 이루어져야 한다", "기업만 노력하고 개인은 신경 쓰지 않아도 된다", "미래 세대가 알아서 해결하도록 미룬다"],
+        answerIndex: 1,
+        explanation: "일상 속 개인의 작은 실천과 기업의 친환경 기술 전환, 정부의 정책, 전 세계 국가들의 협력이 함께 맞물려야 큰 변화를 만들 수 있습니다."
+      },
+      {
+        id: 51,
+        category: "온실효과·원인",
+        question: "산업 혁명 이후 대기 중 이산화탄소 농도가 빠르게 늘어난 주된 배경은 무엇인가요?",
+        options: ["나무가 너무 많이 자라서", "사람들이 걸어 다니기 시작해서", "기계와 공장, 교통수단에서 화석 연료 사용이 크게 늘었기 때문", "바다가 모두 얼어붙었기 때문"],
+        answerIndex: 2,
+        explanation: "18세기 산업 혁명 이후 증기기관, 공장, 자동차, 발전소 등에서 석탄과 석유를 대량으로 태우면서 이산화탄소 농도가 급증했습니다."
+      },
+      {
+        id: 52,
+        category: "기후·생태 영향",
+        question: "폭염이 찾아왔을 때 건강을 지키기 위해 권장되는 행동은 무엇인가요?",
+        options: ["한낮에 햇볕 아래서 격렬히 달리기", "두꺼운 겨울 외투 입기", "물을 전혀 마시지 않기", "물을 자주 마시고 한낮의 뜨거운 야외 활동을 줄이기"],
+        answerIndex: 3,
+        explanation: "폭염 시에는 수분을 충분히 섭취하고 가장 더운 낮 시간대에는 그늘이나 시원한 실내에서 휴식해야 온열질환을 예방할 수 있습니다."
+      },
+      {
+        id: 53,
+        category: "에너지·친환경 실천",
+        question: "다음 중 에너지 소비를 줄이는 조명 선택은 무엇인가요?",
+        options: ["LED 조명 사용하기", "백열전구 여러 개 동시에 켜기", "낮에도 커튼 치고 전등 켜기", "안 쓰는 방 불 켜 두기"],
+        answerIndex: 0,
+        explanation: "LED 조명은 기존 백열전구나 형광등보다 전력 소비가 훨씬 적고 수명도 길어 온실가스를 줄이는 데 효과적입니다."
+      },
+      {
+        id: 54,
+        category: "기후·생태 영향",
+        question: "기후 변화가 농작물 재배에 미치는 영향으로 알맞은 것은 무엇인가요?",
+        options: ["모든 농작물이 사막에서도 자란다", "재배 가능한 지역과 작물 종류가 달라질 수 있다", "농작물에 물이 전혀 필요 없어진다", "겨울에도 야외에서 수박이 저절로 열린다"],
+        answerIndex: 1,
+        explanation: "기온이 상승하면서 사과나 감귤 같은 과일의 주산지가 점차 북쪽으로 이동하는 등 재배 지도가 바뀌고 있습니다."
+      },
+      {
+        id: 55,
+        category: "에너지·친환경 실천",
+        question: "건물 단열을 잘하면 어떤 이점이 있나요?",
+        options: ["집 안이 항상 어두워진다", "전기를 더 많이 쓰게 된다", "여름엔 열기가 덜 들어오고 겨울엔 따뜻함이 유지되어 냉난방 에너지를 아낀다", "빗물이 집 안으로 들어온다"],
+        answerIndex: 2,
+        explanation: "창호와 벽체의 단열 성능을 높이면 바깥 온도 영향을 덜 받아 에어컨과 보일러 가동 시간을 크게 줄일 수 있습니다."
+      },
+      {
+        id: 56,
+        category: "기후·생태 영향",
+        question: "북극 주변에서 일 년 내내 얼어 있는 땅인 '영구 동토층'이 녹으면 왜 위험할까요?",
+        options: ["땅속에 갇혀 있던 메탄과 이산화탄소가 대기 중으로 뿜어져 나올 수 있기 때문", "땅속에서 뜨거운 용암이 솟아나기 때문", "북극에 비가 전혀 내리지 않기 때문", "바닷물이 순식간에 얼어붙기 때문"],
+        answerIndex: 0,
+        explanation: "오랫동안 얼어 있던 영구 동토층 속 유기물이 녹아 분해되면 다량의 메탄과 이산화탄소가 방출되어 지구 온난화를 더욱 빠르게 만듭니다."
+      },
+      {
+        id: 57,
+        category: "국제·용어",
+        question: "갯벌이나 잘피림, 맹그로브 숲처럼 바다와 연안 생태계가 흡수·저장하는 탄소를 무엇이라고 부르나요?",
+        options: ["레드 카본(Red Carbon)", "블루 카본(Blue Carbon)", "화이트 카본(White Carbon)", "옐로 카본(Yellow Carbon)"],
+        answerIndex: 1,
+        explanation: "육지의 숲이 흡수하는 탄소를 '그린 카본', 갯벌과 해조류 등 해양 생태계가 흡수하는 탄소를 '블루 카본'이라고 부릅니다."
+      },
+      {
+        id: 58,
+        category: "에너지·친환경 실천",
+        question: "높은 곳에서 떨어지는 물의 힘으로 터빈을 돌려 전기를 생산하는 재생 에너지는 무엇인가요?",
+        options: ["화력 발전", "핵융합 발전", "수력 발전", "석탄 발전"],
+        answerIndex: 2,
+        explanation: "수력 발전은 물의 위치 에너지를 이용해 전기를 만드는 대표적인 친환경 재생 에너지 방식입니다."
+      },
+      {
+        id: 59,
+        category: "에너지·친환경 실천",
+        question: "땅속 깊은 곳의 뜨거운 열을 끌어올려 난방이나 발전에 활용하는 에너지는 무엇인가요?",
+        options: ["풍력 에너지", "파력 에너지", "조력 에너지", "지열 에너지"],
+        answerIndex: 3,
+        explanation: "지열 에너지는 지구 내부의 열을 이용하므로 날씨나 계절에 크게 영향을 받지 않고 깨끗하게 쓸 수 있는 재생 에너지입니다."
+      },
+      {
+        id: 60,
+        category: "에너지·친환경 실천",
+        question: "투명 페트병을 올바르게 분리배출하는 방법으로 가장 알맞은 것은 무엇인가요?",
+        options: ["내용물을 비우고 비닐 라벨을 뗀 뒤 찌그러뜨려 뚜껑을 닫아 배출한다", "음료가 반쯤 남은 채 일반 쓰레기봉투에 넣는다", "비닐 라벨을 그대로 둔 채 유리병과 섞어 버린다", "페트병 안에 휴지를 가득 채워 버린다"],
+        answerIndex: 0,
+        explanation: "투명 페트병은 라벨을 제거하고 깨끗이 비워 압착해야 고품질 재활용 섬유나 새 용기로 다시 만들어질 수 있습니다."
+      },
+      {
+        id: 61,
+        category: "에너지·친환경 실천",
+        question: "가까운 층을 이동할 때 엘리베이터 대신 계단을 이용하면 어떤 점이 좋을까요?",
+        options: ["건물 전기 사용량이 늘어난다", "건강도 챙기고 승강기 운행에 드는 전기도 절약할 수 있다", "탄소 배출량이 2배가 된다", "계단이 금방 닳아 없어진다"],
+        answerIndex: 1,
+        explanation: "1~3층 정도의 낮은 층은 계단을 이용하면 유산소 운동 효과와 함께 전력 절감을 실천할 수 있습니다."
+      },
+      {
+        id: 62,
+        category: "에너지·친환경 실천",
+        question: "마트나 편의점에서 종이 영수증 대신 모바일(전자) 영수증을 받으면 어떤 도움이 되나요?",
+        options: ["물건 가격이 비싸진다", "종이 생산에 쓰이는 나무와 에너지, 쓰레기를 줄일 수 있다", "스마트폰 용량이 가득 찬다", "플라스틱 카드가 늘어난다"],
+        answerIndex: 1,
+        explanation: "버려지는 감열지 종이 영수증을 전자 영수증으로 바꾸면 펄프 자원과 불필요한 쓰레기를 줄일 수 있습니다."
+      },
+      {
+        id: 63,
+        category: "에너지·친환경 실천",
+        question: "우리 지역에서 생산된 제철 먹거리(로컬푸드)를 이용하면 왜 탄소 줄이기에 도움이 될까요?",
+        options: ["먼 나라에서 비행기나 배로 운송할 때 드는 연료와 온실가스를 줄일 수 있기 때문", "음식을 항상 얼려서 보관하기 때문", "비닐하우스를 더 많이 짓기 때문", "농산물이 더 빨리 상하기 때문"],
+        answerIndex: 0,
+        explanation: "먹거리가 식탁까지 오는 거리(푸드 마일리지)가 짧아질수록 운송 과정에서 배출되는 이산화탄소를 크게 줄일 수 있습니다."
+      },
+      {
+        id: 64,
+        category: "에너지·친환경 실천",
+        question: "일주일에 한 번이라도 채소 위주 식단을 실천하면 어떤 긍정적인 효과가 있나요?",
+        options: ["가축 사육과 사료 생산에 드는 물과 온실가스 배출을 줄일 수 있다", "숲의 나무가 줄어든다", "전기 사용량이 늘어난다", "바닷물 온도가 올라간다"],
+        answerIndex: 0,
+        explanation: "육류 생산은 곡물·채소보다 훨씬 많은 토지와 물, 에너지를 쓰고 메탄을 배출하므로 채식 비중을 늘리면 탄소 발자국이 줄어듭니다."
+      },
+      {
+        id: 65,
+        category: "국제·용어",
+        question: "사람의 활동이나 상품의 생산·소비 과정에서 발생하는 온실가스의 총량을 나타낸 개념은 무엇인가요?",
+        options: ["물발자국", "탄소 발자국", "구름 그림자", "태양 지문"],
+        answerIndex: 1,
+        explanation: "우리가 걸을 때 발자국이 남듯, 에너지를 쓰고 물건을 소비할 때 남기는 온실가스의 흔적을 '탄소 발자국'이라고 합니다."
+      },
+      {
+        id: 66,
+        category: "국제·용어",
+        question: "기업이 사용하는 전력의 100%를 태양광·풍력 같은 재생 에너지로 조달하겠다고 약속하는 글로벌 캠페인은 무엇인가요?",
+        options: ["WIFI100", "GPS100", "RE100", "USB100"],
+        answerIndex: 2,
+        explanation: "RE100(Renewable Electricity 100%)은 기업 활동에 필요한 전력을 100% 재생 에너지로 전환하자는 국제 캠페인입니다."
+      },
+      {
+        id: 67,
+        category: "국제·용어",
+        question: "가뭄, 홍수, 해수면 상승 등 급격한 기후 변화로 살던 곳을 떠나 다른 지역으로 이주해야 하는 사람들을 무엇이라고 부르나요?",
+        options: ["우주 여행자", "계절 관광객", "심해 탐험가", "기후 난민(기후 이주민)"],
+        answerIndex: 3,
+        explanation: "해수면 상승으로 섬이 잠기거나 극심한 가뭄으로 농사를 지을 수 없게 되어 고향을 떠나는 사람들을 기후 난민이라고 합니다."
+      },
+      {
+        id: 68,
+        category: "기후·생태 영향",
+        question: "지구 온난화로 계절 기온이 달라지면서 철새들에게 나타날 수 있는 변화는 무엇인가요?",
+        options: ["이동 시기가 빨라지거나 늦어지고 서식지가 달라질 수 있다", "철새가 물속에서 아가미로 숨을 쉰다", "모든 새가 날개를 잃어버린다", "북극과 남극이 사라져 우주로 날아간다"],
+        answerIndex: 0,
+        explanation: "기온 상승과 먹이 출현 시기의 변화로 철새들이 이동하는 시기와 머무는 장소가 예전과 달라지고 있습니다."
+      },
+      {
+        id: 69,
+        category: "국제·용어",
+        question: "과학자들이 수만 년 전 지구의 기온과 대기 성분을 알아내기 위해 남극이나 그린란드의 빙하를 깊게 뚫어 뽑아낸 원통형 얼음 기둥을 무엇이라고 하나요?",
+        options: ["아이스크림 콘", "빙하 코어(Ice Core)", "드라이아이스", "고드름 막대"],
+        answerIndex: 1,
+        explanation: "빙하 코어 속 작은 공기 방울을 분석하면 과거 지구의 이산화탄소 농도와 기온 변화를 정확히 읽어낼 수 있습니다."
+      },
+      {
+        id: 70,
+        category: "기후·생태 영향",
+        question: "여름철 밤에도 기온이 25℃ 아래로 떨어지지 않아 잠들기 어려운 현상이 잦아지는 것은 무엇과 관련이 있나요?",
+        options: ["겨울 한파 증가", "달빛이 강해져서", "지구 온난화와 도시 열섬으로 인한 열대야 증가", "바닷물이 얼어서"],
+        answerIndex: 2,
+        explanation: "평균 기온 상승과 도심 열섬 현상이 겹치면서 밤사이 식지 않는 '열대야' 일수가 점점 늘어나고 있습니다."
+      },
+      {
+        id: 71,
+        category: "기후·생태 영향",
+        question: "바닷물 온도가 높아지면 태풍이나 허리케인의 위력은 어떻게 변할 가능성이 클까요?",
+        options: ["바람이 전혀 불지 않게 된다", "태풍이 얼음 덩어리로 변한다", "사막에서만 발생한다", "따뜻한 바다에서 더 많은 수증기와 열을 공급받아 더 강해질 수 있다"],
+        answerIndex: 3,
+        explanation: "태풍은 따뜻한 바다의 수증기를 에너지원으로 삼기 때문에 해수면 온도가 오르면 더 강력한 태풍으로 발달하기 쉽습니다."
+      },
+      {
+        id: 72,
+        category: "에너지·친환경 실천",
+        question: "장바구니(에코백)를 친환경적으로 사용하는 가장 올바른 태도는 무엇인가요?",
+        options: ["새 에코백을 수십 개씩 모으지 않고, 가지고 있는 가방을 오래 반복해서 사용한다", "한 번 쓰고 바로 쓰레기통에 버린다", "비닐봉투 안에 에코백을 넣어서 들고 다닌다", "매일 새 가방을 사서 쓴다"],
+        answerIndex: 0,
+        explanation: "면이나 천으로 만든 에코백도 생산 과정에서 자원이 쓰이므로, 한 개를 수십 번 이상 오래 반복해서 써야 진정한 친환경 효과가 납니다."
+      },
+      {
+        id: 73,
+        category: "에너지·친환경 실천",
+        question: "학교나 사무실에서 종이 사용량을 절반으로 줄이기 위해 실천하기 좋은 습관은 무엇인가요?",
+        options: ["한 줄만 적고 새 종이로 바꾸기", "양면 인쇄하기와 이면지 활용하기", "문서를 항상 5부씩 더 인쇄하기", "종이를 구겨서 버리기"],
+        answerIndex: 1,
+        explanation: "양면 인쇄와 이면지 재사용은 펄프 소비를 줄여 숲을 보호하고 종이 생산 과정의 탄소를 아껴줍니다."
+      },
+      {
+        id: 74,
+        category: "에너지·친환경 실천",
+        question: "세탁기를 돌릴 때 에너지를 아끼는 알맞은 방법은 무엇인가요?",
+        options: ["양말 한 켤레만 넣고 매일 세탁기 돌리기", "항상 가장 뜨거운 온수 코스로만 빨래하기", "빨랫감을 모아서 한 번에 세탁하고 찬물 코스를 활용하기", "빈 세탁기를 하루 세 번 돌리기"],
+        answerIndex: 2,
+        explanation: "세탁물을 모아서 한 번에 돌리고 물을 데우는 온수 대신 찬물 코스를 사용하면 전력 소비를 크게 줄일 수 있습니다."
+      },
+      {
+        id: 75,
+        category: "에너지·친환경 실천",
+        question: "에너지를 절약하기 위해 권장되는 실내 적정 온도로 알맞은 것은 무엇인가요?",
+        options: ["여름 16℃, 겨울 30℃", "여름 18℃, 겨울 28℃", "여름 35℃, 겨울 5℃", "여름 26℃ 이상, 겨울 20℃ 이하"],
+        answerIndex: 3,
+        explanation: "여름철 26℃ 이상, 겨울철 20℃ 이하의 적정 실내 온도를 유지하면 쾌적함과 에너지 절약을 동시에 지킬 수 있습니다."
+      },
+      {
+        id: 76,
+        category: "에너지·친환경 실천",
+        question: "양치할 때 물컵을 쓰고 샤워 시간을 줄이는 '물 절약'이 탄소 줄이기와 연결되는 이유는 무엇인가요?",
+        options: ["수돗물을 정수하고 공급하며 온수를 데우는 과정에서 많은 전기와 연료가 쓰이기 때문", "물이 줄어들면 바닷물이 얼기 때문", "수도꼭지에서 산소가 나오기 때문", "물방울이 햇빛을 가리기 때문"],
+        answerIndex: 0,
+        explanation: "깨끗한 물을 만들고 집까지 보내며 보일러로 데우는 모든 과정에 에너지가 필요하므로, 물을 아끼면 온실가스도 줄어듭니다."
+      },
+      {
+        id: 77,
+        category: "에너지·친환경 실천",
+        question: "숲을 건강하게 가꾸고 산불을 예방하는 일이 기후 위기 대응에 중요한 이유는 무엇인가요?",
+        options: ["나무가 석유를 만들어 내기 때문", "숲이 대기 중 이산화탄소를 흡수해 저장하는 거대한 탄소 흡수원이기 때문", "숲이 바람을 멈추게 하기 때문", "숲이 바닷물을 막아주기 때문"],
+        answerIndex: 1,
+        explanation: "숲은 온실가스를 흡수하는 소중한 자연 자산이며, 산불이 나면 저장되어 있던 탄소가 한꺼번에 대기 중으로 배출됩니다."
+      },
+      {
+        id: 78,
+        category: "기후·생태 영향",
+        question: "열대·아열대 해안가에 자라는 '맹그로브 숲'이 기후 변화 대응에서 주목받는 이유는 무엇인가요?",
+        options: ["사막에서만 자라기 때문", "얼음을 만들어 내기 때문", "일반 육상 숲보다 단위 면적당 탄소를 훨씬 많이 흡수·저장하고 해일 피해도 줄여주기 때문", "바닷물을 민물로 바꾸기 때문"],
+        answerIndex: 2,
+        explanation: "맹그로브 숲과 해조류는 탄소를 빠르게 흡수해 땅속에 오래 저장하는 대표적인 블루 카본 생태계입니다."
+      },
+      {
+        id: 79,
+        category: "온실효과·원인",
+        question: "소나 양 같은 가축을 많이 키울 때 주로 배출되는 온실가스는 무엇인가요?",
+        options: ["헬륨", "네온", "아르곤", "메탄(CH4)"],
+        answerIndex: 3,
+        explanation: "소와 양 등 반추동물이 풀을 소화하는 과정에서 트림 등을 통해 강력한 온실가스인 메탄이 발생합니다."
+      },
+      {
+        id: 80,
+        category: "에너지·친환경 실천",
+        question: "옷을 너무 자주 사고 금방 버리는 습관 대신 헌 옷을 수선해 입거나 친구·가족과 나누어 입으면 어떤 점이 좋을까요?",
+        options: ["의류를 새로 만들고 염색·폐기할 때 드는 막대한 물과 온실가스를 줄일 수 있다", "옷장이 더 빨리 낡는다", "세탁기 전기가 2배로 든다", "플라스틱 쓰레기가 늘어난다"],
+        answerIndex: 0,
+        explanation: "패스트 패션을 줄이고 옷을 오래 입거나 재사용하면 섬유 생산 과정의 탄소 배출과 물 낭비를 크게 줄일 수 있습니다."
+      },
+      {
+        id: 81,
+        category: "에너지·친환경 실천",
+        question: "고장 난 가전제품이나 자전거를 바로 버리지 않고 고쳐 쓰면 어떤 효과가 있나요?",
+        options: ["새 제품을 생산·운송하는 데 드는 자원과 탄소 배출을 아낄 수 있다", "쓰레기 매립지가 더 빨리 찬다", "전기를 더 많이 쓰게 된다", "공장 굴뚝 연기가 늘어난다"],
+        answerIndex: 0,
+        explanation: "제품의 사용 수명을 늘리는 수리·재사용 문화는 불필요한 제조 공정과 폐기물 소각을 줄여줍니다."
+      },
+      {
+        id: 82,
+        category: "에너지·친환경 실천",
+        question: "겨울철 실내에서 내복이나 카디건을 겹쳐 입으면 에너지 절약에 어떤 도움이 되나요?",
+        options: ["체감 온도가 올라가 난방 온도를 낮춰도 따뜻하게 지낼 수 있다", "창문을 열어 두어도 춥지 않다", "보일러를 최대로 틀어야 한다", "집 안 공기가 차가워진다"],
+        answerIndex: 0,
+        explanation: "내복이나 따뜻한 옷을 입으면 체감 온도가 약 2~3℃ 높아져 난방 연료와 전기를 절약할 수 있습니다."
+      },
+      {
+        id: 83,
+        category: "기후·생태 영향",
+        question: "기후 변화로 봄과 여름이 길어지면 모기나 진드기 같은 매개 해충에는 어떤 변화가 생길 수 있나요?",
+        options: ["활동 기간과 서식지가 넓어져 감염병 위험이 커질 수 있다", "모기가 모두 사라진다", "겨울잠을 자는 모기가 늘어난다", "해충이 식물로 변한다"],
+        answerIndex: 0,
+        explanation: "기온이 따뜻해지면 모기와 진드기가 번식하기 좋은 환경이 길어져 매개 감염병 관리가 더욱 중요해집니다."
+      },
+      {
+        id: 84,
+        category: "기후·생태 영향",
+        question: "우리나라 주변 바닷물 수온이 높아지면서 나타나는 변화로 알맞은 것은 무엇인가요?",
+        options: ["명태 같은 한류성 어종이 줄고 난류성 어종이 늘어나는 등 잡히는 물고기 종류가 달라진다", "바닷물이 1년 내내 얼어 있다", "모든 물고기가 육지로 올라온다", "바다에 소금이 사라진다"],
+        answerIndex: 0,
+        explanation: "해수온 상승으로 차가운 바다를 좋아하는 어종은 북쪽으로 이동하고 따뜻한 바다 어종이 늘어나는 어장 변화가 나타납니다."
+      },
+      {
+        id: 85,
+        category: "에너지·친환경 실천",
+        question: "운전할 때 급출발·급제동을 줄이고 정속 주행을 하며 타이어 공기압을 적정하게 유지하는 습관을 무엇이라고 하나요?",
+        options: ["친환경 경제 운전(에코 드라이빙)", "공회전 주행", "과속 운전", "난폭 주행"],
+        answerIndex: 0,
+        explanation: "에코 드라이빙을 실천하면 연료 소모와 이산화탄소·미세먼지 배출을 10% 이상 줄일 수 있습니다."
+      },
+      {
+        id: 86,
+        category: "에너지·친환경 실천",
+        question: "주정차 중에 불필요하게 자동차 시동을 켜 두는 '공회전'을 줄이면 어떤 점이 좋을까요?",
+        options: ["연료 낭비를 막고 배기가스와 온실가스 배출을 줄일 수 있다", "자동차 바퀴가 커진다", "기름이 저절로 채워진다", "도로가 넓어진다"],
+        answerIndex: 0,
+        explanation: "차량이 멈춰 있을 때 불필요한 공회전을 멈추면 연료 절약과 대기 오염 방지에 직접 도움이 됩니다."
+      },
+      {
+        id: 87,
+        category: "에너지·친환경 실천",
+        question: "뜨거운 음식을 바로 냉장고에 넣지 않고 식힌 뒤에 넣어야 하는 이유는 무엇인가요?",
+        options: ["냉장고 내부 온도가 올라가는 것을 막아 불필요한 전력 소모를 줄이기 때문", "음식이 얼음으로 변하기 때문", "냉장고 문이 고장 나기 때문", "음식 색깔이 변하기 때문"],
+        answerIndex: 0,
+        explanation: "뜨거운 음식을 넣으면 냉장고가 내부 온도를 다시 낮추기 위해 훨씬 많은 전기를 사용하게 됩니다."
+      },
+      {
+        id: 88,
+        category: "에너지·친환경 실천",
+        question: "냉장실에 음식을 꽉 채우기보다 약 60~70% 정도만 여유 있게 채우는 것이 좋은 이유는 무엇인가요?",
+        options: ["찬 공기가 잘 순환해 냉각 효율이 높아지고 전기를 아낄 수 있기 때문", "음식이 더 빨리 상하기 때문", "냉장고 소음이 커지기 때문", "전기를 더 많이 쓰기 때문"],
+        answerIndex: 0,
+        explanation: "냉장실에 찬 공기가 흐를 공간이 있어야 적은 전력으로도 식품을 신선하게 유지할 수 있습니다."
+      },
+      {
+        id: 89,
+        category: "에너지·친환경 실천",
+        question: "낮 시간대에는 커튼이나 블라인드를 걷어 햇빛(자연광)을 활용하면 어떤 이점이 있나요?",
+        options: ["실내 조명을 켜는 시간을 줄여 전기를 절약할 수 있다", "방 안이 더 어두워진다", "전등 수명이 짧아진다", "전기 요금이 늘어난다"],
+        answerIndex: 0,
+        explanation: "낮에는 자연 채광을 적극 활용하면 불필요한 전등 사용을 줄여 온실가스를 감축할 수 있습니다."
+      },
+      {
+        id: 90,
+        category: "온실효과·원인",
+        question: "기후 변화로 지구가 더워지는 원리를 쉽게 비유할 때 '지구에 두꺼운 OOO을 덮어 놓은 것 같다'고 말합니다. 무엇일까요?",
+        options: ["솜이불", "얼음주머니", "선풍기", "우산"],
+        answerIndex: 0,
+        explanation: "온실가스가 두꺼워지면 마치 한여름에 두꺼운 솜이불을 덮은 것처럼 지구의 열이 우주로 빠져나가지 못해 기온이 올라갑니다."
+      },
+      {
+        id: 91,
+        category: "기후·생태 영향",
+        question: "고산 지대의 만년설과 빙하가 녹아 사라지면 봄·여름철 하천과 농업에는 어떤 문제가 생길 수 있나요?",
+        options: ["빙하가 녹아 공급되던 물이 줄어들어 강물이 마르고 물 부족이 심해질 수 있다", "강물이 바닷물보다 짜진다", "비가 매일 1미터씩 내린다", "강에 얼음이 1년 내내 뜬다"],
+        answerIndex: 0,
+        explanation: "고산 빙하는 따뜻한 계절에 서서히 녹아 강물과 식수를 공급하는 자연 저수지 역할을 하므로, 빙하 감소는 물 부족으로 이어집니다."
+      },
+      {
+        id: 92,
+        category: "기후·생태 영향",
+        question: "이상 고온으로 꽃이 너무 일찍 피어 꿀벌이나 나비의 활동 시기와 어긋나면 어떤 문제가 생길까요?",
+        options: ["꽃가루받이(수분)가 제대로 이루어지지 않아 열매와 농작물 수확이 줄어들 수 있다", "꿀벌이 겨울에도 꿀을 모은다", "모든 나무가 10배 빨리 자란다", "꽃이 밤에만 핀다"],
+        answerIndex: 0,
+        explanation: "식물의 개화 시기와 곤충의 활동 시기가 엇갈리면 생태계 먹이사슬과 과일·채소 결실에 큰 영향을 줍니다."
+      },
+      {
+        id: 93,
+        category: "에너지·친환경 실천",
+        question: "음료를 마실 때 일회용 플라스틱 빨대 사용을 줄이는 가장 좋은 방법은 무엇인가요?",
+        options: ["빨대 없이 컵으로 바로 마시거나 다회용 빨대를 사용한다", "음료 한 잔에 빨대를 두 개씩 꽂는다", "플라스틱 빨대를 매일 새것으로 모은다", "빨대를 일반 쓰레기통 옆에 버린다"],
+        answerIndex: 0,
+        explanation: "크기가 작은 일회용 플라스틱 빨대는 재활용 선별이 어렵고 해양 생물에게 위험하므로 꼭 필요한 경우 외에는 쓰지 않는 것이 좋습니다."
+      },
+      {
+        id: 94,
+        category: "에너지·친환경 실천",
+        question: "물건을 살 때 과대포장된 상품보다 포장이 간소한 제품이나 리필 제품을 고르면 어떤 점이 좋을까요?",
+        options: ["불필요한 포장재 쓰레기와 제작 과정의 온실가스를 줄일 수 있다", "물건이 더 무거워진다", "플라스틱 생산량이 늘어난다", "재활용 쓰레기가 두 배로 늘어난다"],
+        answerIndex: 0,
+        explanation: "이중·삼중 포장을 피하고 리필 제품이나 무포장 상품을 선택하면 자원과 에너지를 크게 아낄 수 있습니다."
+      },
+      {
+        id: 95,
+        category: "국제·용어",
+        question: "제품의 생산부터 폐기까지 배출된 온실가스 양을 표기해 소비자가 저탄소 제품을 고르도록 돕는 인증 제도는 무엇인가요?",
+        options: ["탄소발자국 인증(환경성적표지)", "유통기한 표시제", "원산지 표시제", "가격 정찰제"],
+        answerIndex: 0,
+        explanation: "탄소발자국 인증 마크를 확인하면 온실가스를 적게 배출하며 만들어진 친환경 제품을 쉽게 선택할 수 있습니다."
+      },
+      {
+        id: 96,
+        category: "온실효과·원인",
+        question: "지구에 있는 물이 증발해 구름이 되고 비나 눈으로 내리는 순환을 일으키는 가장 근본적인 에너지원은 무엇인가요?",
+        options: ["태양 에너지", "달빛", "전깃불", "화산재"],
+        answerIndex: 0,
+        explanation: "태양이 보내는 빛과 열(태양 복사 에너지)이 바다와 땅의 물을 증발시켜 구름과 비, 바람을 만드는 지구 기후의 원동력입니다."
+      },
+      {
+        id: 97,
+        category: "에너지·친환경 실천",
+        question: "비 오는 날 건물 입구에서 쓰는 일회용 우산 비닐 대신 빗물 털이개나 개인 우산 파우치를 쓰면 어떤 효과가 있나요?",
+        options: ["한 번 쓰고 버려지는 비닐 쓰레기와 플라스틱 생산을 줄일 수 있다", "우산이 더 무거워진다", "비가 더 많이 내린다", "비닐 사용량이 늘어난다"],
+        answerIndex: 0,
+        explanation: "물기가 묻어 재활용이 어려운 일회용 우산 비닐 대신 빗물 털이개를 사용하면 쓰레기와 탄소를 줄일 수 있습니다."
+      },
+      {
+        id: 98,
+        category: "국제·용어",
+        question: "기후 변화에 관한 과학적 근거를 평가하고 보고서를 발간하는 유엔(UN) 산하 국제 기구의 약칭은 무엇인가요?",
+        options: ["IPCC", "FIFA", "NASA", "IOC"],
+        answerIndex: 0,
+        explanation: "IPCC(기후변화에 관한 정부간 협의체)는 전 세계 과학자들이 참여해 기후 변화의 과학적 사실과 대응 방안을 평가하는 기구입니다."
+      },
+      {
+        id: 99,
+        category: "에너지·친환경 실천",
+        question: "자원 순환과 쓰레기 감량을 위한 '3R' 원칙에 해당하지 않는 것은 무엇인가요?",
+        options: ["Reduce(줄이기)", "Reuse(다시 쓰기)", "Recycle(재활용하기)", "Repeat Waste(계속 낭비하기)"],
+        answerIndex: 3,
+        explanation: "3R은 쓰레기를 줄이고(Reduce), 다시 쓰고(Reuse), 재활용하는(Recycle) 친환경 생활의 핵심 원칙입니다."
+      },
+      {
+        id: 100,
+        category: "국제·용어",
+        question: "지구의 평균 기온 상승을 막고 미래 세대에게 건강한 지구를 물려주기 위해 가장 중요한 태도는 무엇인가요?",
+        options: ["오늘 나의 작은 친환경 실천이 모여 지구를 지키는 큰 힘이 된다고 믿고 꾸준히 행동하기", "기후 위기는 나와 상관없는 일이라고 외면하기", "일회용품과 전기를 마음껏 낭비하기", "지구는 스스로 알아서 식을 것이라 믿고 아무것도 하지 않기"],
+        answerIndex: 0,
+        explanation: "environment.quiz 100문제를 완주하셨습니다! 일상 속 작은 습관의 변화가 모여 건강한 지구를 만듭니다."
+      }
+    ];
+
+    // =========================================================================
+    // 2. 상태 관리 & localStorage 영속화
+    // =========================================================================
+    const STORAGE_KEY = "env_quiz_standalone_100_v1";
+    const THEME_KEY = "env_quiz_standalone_theme_v1";
+
+    let state = {
+      answers: {},
+      mode: "all",
+      category: "ALL",
+      currentIndex: 0,
+      streak: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+          state.mode = typeof parsed.mode === "string" ? parsed.mode : "all";
+          state.category = typeof parsed.category === "string" ? parsed.category : "ALL";
+          state.currentIndex = Number.isInteger(parsed.currentIndex) ? parsed.currentIndex : 0;
+          state.streak = Number.isInteger(parsed.streak) ? parsed.streak : 0;
+        }
+      } catch (err) {
+        // 스토리지 접근 실패 시 기본 상태 유지
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // 스토리지 용량 제한 또는 비공개 모드 무시
+      }
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      const iconEl = document.getElementById("theme-icon");
+      if (iconEl) iconEl.textContent = isDark ? "☀️" : "🌙";
+      try {
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      } catch (err) {}
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved === "dark");
+          return;
+        }
+      } catch (err) {}
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(Boolean(prefersDark));
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains("dark");
+      applyTheme(!isDark);
+    }
+
+    function getFilteredQuestions() {
+      let list = QUESTIONS;
+      if (state.mode === "wrong") {
+        list = list.filter(q => {
+          const chosen = state.answers[q.id];
+          return chosen !== undefined && chosen !== q.answerIndex;
+        });
+      } else if (state.mode !== "all") {
+        const parts = state.mode.split("-");
+        if (parts.length === 2) {
+          const start = parseInt(parts[0], 10);
+          const end = parseInt(parts[1], 10);
+          if (!Number.isNaN(start) && !Number.isNaN(end)) {
+            list = list.slice(start, end + 1);
+          }
+        }
+      }
+
+      if (state.category !== "ALL") {
+        list = list.filter(q => q.category === state.category);
+      }
+
+      return list;
+    }
+
+    // =========================================================================
+    // 3. UI 요소 & 렌더링 로직
+    // =========================================================================
+    const elBannerArea = document.getElementById("banner-area");
+    const elGridPanel = document.getElementById("grid-panel");
+    const elQuestionGrid = document.getElementById("question-grid");
+    const elQuizCard = document.getElementById("quiz-card");
+    const elSummaryCard = document.getElementById("summary-card");
+    const elModeSelect = document.getElementById("mode-select");
+    const elCategorySelect = document.getElementById("category-select");
+
+    function showBanner(html, type = "info") {
+      elBannerArea.innerHTML = `<div class="banner-box ${type === "warn" ? "warn" : ""}">${html}</div>`;
+      elBannerArea.classList.remove("hidden");
+    }
+
+    function hideBanner() {
+      elBannerArea.classList.add("hidden");
+      elBannerArea.innerHTML = "";
+    }
+
+    function updateHeaderStats() {
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      for (const q of QUESTIONS) {
+        const chosen = state.answers[q.id];
+        if (chosen !== undefined) {
+          answered++;
+          if (chosen === q.answerIndex) correct++;
+          else wrong++;
+        }
+      }
+
+      document.getElementById("stat-progress").textContent = `진행 ${answered} / ${QUESTIONS.length}`;
+      document.getElementById("stat-correct").textContent = `정답 ${correct}`;
+      document.getElementById("stat-wrong").textContent = `오답 ${wrong}`;
+      document.getElementById("stat-streak").textContent = `🔥 ${state.streak}연속`;
+      document.getElementById("progress-bar").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      return { answered, correct, wrong };
+    }
+
+    function renderGrid() {
+      const filtered = getFilteredQuestions();
+      const activeQ = filtered[state.currentIndex];
+      elQuestionGrid.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const chosen = state.answers[q.id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        btn.className = "grid-num-btn";
+
+        if (chosen !== undefined) {
+          btn.classList.add(chosen === q.answerIndex ? "is-correct" : "is-wrong");
+        }
+        if (activeQ && activeQ.id === q.id) {
+          btn.classList.add("is-current");
+        }
+
+        btn.title = `${q.id}번 (${q.category})`;
+        btn.addEventListener("click", () => {
+          state.mode = "all";
+          state.category = "ALL";
+          state.currentIndex = idx;
+          saveState();
+          showQuizCard();
+          render();
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function render() {
+      updateHeaderStats();
+      elModeSelect.value = state.mode;
+      elCategorySelect.value = state.category;
+
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) {
+        if (state.mode === "wrong") {
+          showBanner(`
+            <span>🎉 선택한 필터에 틀린 문제(오답)가 없습니다! 전체 100문제 보기로 전환합니다.</span>
+            <button type="button" id="btn-close-banner" class="tool-btn">확인</button>
+          `, "info");
+        } else {
+          showBanner(`
+            <span>해당 세트와 주제가 겹치는 문제가 없어 전체 100문제 보기로 전환합니다.</span>
+            <button type="button" id="btn-close-banner" class="tool-btn">확인</button>
+          `, "warn");
+        }
+        const closeBtn = document.getElementById("btn-close-banner");
+        if (closeBtn) closeBtn.addEventListener("click", hideBanner);
+
+        state.mode = "all";
+        state.category = "ALL";
+        state.currentIndex = 0;
+        saveState();
+        render();
+        return;
+      }
+
+      if (state.currentIndex < 0) state.currentIndex = 0;
+      if (state.currentIndex >= filtered.length) state.currentIndex = filtered.length - 1;
+
+      const q = filtered[state.currentIndex];
+      const chosen = state.answers[q.id];
+      const answered = chosen !== undefined;
+
+      document.getElementById("q-number-badge").textContent = `Q.${String(q.id).padStart(3, "0")} / ${QUESTIONS.length}`;
+      document.getElementById("q-category-badge").textContent = q.category;
+      document.getElementById("q-hint").textContent = answered
+        ? (chosen === q.answerIndex ? "✅ 정답 처리됨" : "❌ 오답 처리됨")
+        : "단축키: 1~4번 선택 · Enter / → 다음 · ← 이전";
+      document.getElementById("q-text").textContent = `${q.id}. ${q.question}`;
+
+      const optionsEl = document.getElementById("options-container");
+      optionsEl.innerHTML = "";
+      const keys = ["1", "2", "3", "4"];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = answered;
+
+        let pillHtml = "";
+        if (answered) {
+          if (idx === q.answerIndex) {
+            btn.classList.add("opt-correct");
+            pillHtml = `<span class="status-pill correct">✓ 정답</span>`;
+          } else if (idx === chosen) {
+            btn.classList.add("opt-wrong");
+            pillHtml = `<span class="status-pill wrong">✕ 내 선택</span>`;
+          } else {
+            btn.classList.add("opt-dimmed");
+          }
+        }
+
+        btn.innerHTML = `
+          <span class="option-left">
+            <span class="option-key">${keys[idx]}</span>
+            <span class="option-text">${optText}</span>
+          </span>
+          ${pillHtml}
+        `;
+        btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        optionsEl.appendChild(btn);
+      });
+
+      const feedbackEl = document.getElementById("feedback-box");
+      if (answered) {
+        const isCorrect = chosen === q.answerIndex;
+        feedbackEl.classList.remove("hidden");
+        feedbackEl.className = `feedback-box ${isCorrect ? "correct" : "wrong"}`;
+        document.getElementById("feedback-icon").textContent = isCorrect ? "✅" : "💡";
+        document.getElementById("feedback-title").textContent = isCorrect
+          ? "정답입니다!"
+          : `아쉬워요! 정답은 '${q.options[q.answerIndex]}'입니다.`;
+        document.getElementById("feedback-desc").textContent = q.explanation;
+      } else {
+        feedbackEl.classList.add("hidden");
+      }
+
+      const prevBtn = document.getElementById("btn-prev");
+      const nextBtn = document.getElementById("btn-next");
+      prevBtn.disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === filtered.length - 1;
+      nextBtn.textContent = isLast ? "결과 요약 보기 →" : "다음 문제 →";
+      document.getElementById("nav-indicator").textContent = `${state.currentIndex + 1} / ${filtered.length}`;
+
+      if (!elGridPanel.classList.contains("hidden")) {
+        renderGrid();
+      }
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (state.answers[questionId] !== undefined) return;
+      const target = QUESTIONS.find(item => item.id === questionId);
+      if (!target) return;
+
+      state.answers[questionId] = optionIndex;
+      if (optionIndex === target.answerIndex) {
+        state.streak += 1;
+      } else {
+        state.streak = 0;
+      }
+      saveState();
+      render();
+    }
+
+    function showQuizCard() {
+      elSummaryCard.classList.add("hidden");
+      elQuizCard.classList.remove("hidden");
+    }
+
+    function showSummaryCard() {
+      const { answered, correct, wrong } = updateHeaderStats();
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${answered} / ${QUESTIONS.length}`;
+      document.getElementById("sum-correct").textContent = `${correct}개`;
+      document.getElementById("sum-wrong").textContent = `${wrong}개`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      let avatar = "🌱";
+      let tag = "에코 새싹 탐험가";
+      let sub = `현재 ${answered}문제를 풀었습니다. 남은 문항도 도전해 보세요!`;
+
+      if (answered === 0) {
+        avatar = "🌍";
+        tag = "지구 지킴이 도전자";
+        sub = "아직 풀이 기록이 없습니다. 첫 번째 문제부터 시작해 보세요!";
+      } else if (answered >= 80 && accuracy >= 90) {
+        avatar = "🏆";
+        tag = "최고 등급 · 지구 수호자 (Earth Guardian)";
+        sub = "훌륭합니다! 지구 온난화와 환경 실천 지식을 탄탄하게 갖추셨어요.";
+      } else if (accuracy >= 75) {
+        avatar = "🌿";
+        tag = "그린 에코 리더 (Eco Leader)";
+        sub = "높은 정답률입니다! 생활 속 친환경 실천 방법을 잘 알고 계십니다.";
+      } else if (accuracy >= 50) {
+        avatar = "💧";
+        tag = "기후 변화 실천가 (Climate Action)";
+        sub = "좋은 출발입니다! 틀린 문제의 해설을 읽으며 복습해 보세요.";
+      }
+
+      document.getElementById("rank-avatar").textContent = avatar;
+      document.getElementById("rank-tag").textContent = tag;
+      document.getElementById("summary-sub").textContent = sub;
+
+      const categories = ["온실효과·원인", "기후·생태 영향", "에너지·친환경 실천", "국제·용어"];
+      const barsEl = document.getElementById("category-bars");
+      barsEl.innerHTML = "";
+
+      categories.forEach(cat => {
+        const list = QUESTIONS.filter(q => q.category === cat);
+        let catCorrect = 0;
+        list.forEach(q => {
+          if (state.answers[q.id] === q.answerIndex) catCorrect++;
+        });
+        const pct = list.length > 0 ? Math.round((catCorrect / list.length) * 100) : 0;
+
+        const row = document.createElement("div");
+        row.className = "cat-row";
+        row.innerHTML = `
+          <div class="cat-row-head">
+            <span>${cat}</span>
+            <span>${catCorrect} / ${list.length} 정답 (${pct}%)</span>
+          </div>
+          <div class="cat-bar-bg">
+            <div class="cat-bar-fill" style="width:${pct}%"></div>
+          </div>
+        `;
+        barsEl.appendChild(row);
+      });
+
+      const wrongList = QUESTIONS.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answerIndex);
+      const wrongBoxEl = document.getElementById("wrong-review-box");
+      const wrongItemsEl = document.getElementById("wrong-review-list");
+      document.getElementById("wrong-review-count").textContent = `${wrongList.length}문제`;
+
+      if (wrongList.length > 0) {
+        wrongBoxEl.classList.remove("hidden");
+        wrongItemsEl.innerHTML = "";
+        wrongList.forEach(wq => {
+          const itemBtn = document.createElement("button");
+          itemBtn.type = "button";
+          itemBtn.className = "wrong-item-btn";
+          itemBtn.innerHTML = `
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--wrong-text);">Q.${wq.id} · ${wq.category}</div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px;">${wq.question}</div>
+              <div style="font-size:12px;font-weight:600;color:var(--correct-text);margin-top:4px;">정답: ${wq.options[wq.answerIndex]}</div>
+            </div>
+            <span style="font-size:12px;font-weight:800;flex-shrink:0;">이동 →</span>
+          `;
+          itemBtn.addEventListener("click", () => {
+            state.mode = "all";
+            state.category = "ALL";
+            state.currentIndex = wq.id - 1;
+            saveState();
+            showQuizCard();
+            render();
+          });
+          wrongItemsEl.appendChild(itemBtn);
+        });
+      } else {
+        wrongBoxEl.classList.add("hidden");
+      }
+
+      elQuizCard.classList.add("hidden");
+      elSummaryCard.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 4. 이벤트 리스너 & 키보드 단축키
+    // =========================================================================
+    document.getElementById("btn-theme").addEventListener("click", toggleTheme);
+
+    document.getElementById("brand-logo").addEventListener("click", (e) => {
+      e.preventDefault();
+      showQuizCard();
+      render();
+    });
+
+    elModeSelect.addEventListener("change", (e) => {
+      hideBanner();
+      state.mode = e.target.value;
+      state.currentIndex = 0;
+      saveState();
+      showQuizCard();
+      render();
+    });
+
+    elCategorySelect.addEventListener("change", (e) => {
+      hideBanner();
+      state.category = e.target.value;
+      state.currentIndex = 0;
+      saveState();
+      showQuizCard();
+      render();
+    });
+
+    document.getElementById("btn-toggle-grid").addEventListener("click", () => {
+      elGridPanel.classList.toggle("hidden");
+      if (!elGridPanel.classList.contains("hidden")) {
+        renderGrid();
+      }
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      const filtered = getFilteredQuestions();
+      if (state.currentIndex < filtered.length - 1) {
+        state.currentIndex++;
+        saveState();
+        render();
+      } else {
+        showSummaryCard();
+      }
+    });
+
+    document.getElementById("btn-summary").addEventListener("click", showSummaryCard);
+    document.getElementById("btn-resume").addEventListener("click", () => {
+      showQuizCard();
+      render();
+    });
+
+    document.getElementById("btn-retry-wrong").addEventListener("click", () => {
+      state.mode = "wrong";
+      state.category = "ALL";
+      state.currentIndex = 0;
+      saveState();
+      showQuizCard();
+      render();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      showBanner(`
+        <span>지금까지 저장된 100문제 풀이 기록을 모두 초기화할까요?</span>
+        <span style="display:inline-flex;gap:8px;">
+          <button type="button" id="btn-confirm-reset" class="tool-btn danger-soft">초기화 실행</button>
+          <button type="button" id="btn-cancel-reset" class="tool-btn">취소</button>
+        </span>
+      `, "warn");
+
+      document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+        state = { answers: {}, mode: "all", category: "ALL", currentIndex: 0, streak: 0 };
+        saveState();
+        hideBanner();
+        showQuizCard();
+        render();
+      });
+
+      document.getElementById("btn-cancel-reset").addEventListener("click", hideBanner);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!elSummaryCard.classList.contains("hidden")) return;
+      const filtered = getFilteredQuestions();
+      const q = filtered[state.currentIndex];
+      if (!q) return;
+
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (state.answers[q.id] === undefined && q.options[idx] !== undefined) {
+          selectAnswer(q.id, idx);
+        }
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        if (document.activeElement && document.activeElement.tagName === "BUTTON" && e.key === "Enter") {
+          return;
+        }
+        document.getElementById("btn-next").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("btn-prev").click();
+      }
+    });
+
+    // 초기화 실행
+    initTheme();
+    loadState();
+    render();
+  </script>
+
+</body></html>
